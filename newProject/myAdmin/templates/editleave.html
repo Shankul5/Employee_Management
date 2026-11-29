@@ -1,0 +1,176 @@
+        {% extends "layout.html" %}
+
+        {% load static %}
+
+        {% block content %}  
+          
+        
+    <div class="container-fluid">
+				<div class="row page-titles">
+					<ol class="breadcrumb">
+						<li class="breadcrumb-item"><a href="javascript:void(0)">Form</a></li>
+						<li class="breadcrumb-item active"><a href="javascript:void(0)">Validation</a></li>
+					</ol>
+                </div>
+                <!-- row -->
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Leave Edit</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-validation">
+                                    <form action="{% url 'editleave' leave.id %}" class="needs-validation" novalidate method="POST" enctype="multipart/form-data">
+										{% csrf_token %}
+
+
+                                        <div class="row">
+                                            <div class="col-xl-6">
+                                                <div class="mb-3 row">
+                                                    <label class="col-lg-4 col-form-label" for="validationCustom01">Name
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="col-lg-6">
+														<select class="form-control" id="Name" name="Name" required>
+															<option value="">Select Employee</option>
+
+															{% for employee in employees %}
+																<option value="{{ employee.id }}"
+																	  {% if leave.employee_id == employee.id %}selected{% endif %}>
+																	{{ employee }}
+																</option>
+															{% endfor %}
+														</select>
+														<div class="invalid-feedback">
+															Please enter  Name.
+														</div>  
+                                                    </div>
+                                                </div>
+											</div>
+                                            <div class="col-xl-6">
+												<div class="mb-3 row">
+													<label class="col-lg-4 col-form-label" for="">
+														Leave Type
+														<span class="text-danger">*</span>
+													</label>
+
+													<div class="col-lg-6">
+														<select class="form-control" id="LeaveType" name="L_Type" required>
+															<option value="">Select Leave Type</option>
+
+															<option value="Casual LeaveType"
+																  {% if leave.leave_type == "Casual LeaveType" %}selected{% endif %}>
+																Casual Leave
+															</option>
+
+															<option value="Sick Leave"
+																  {% if leave.leave_type == "Sick Leave" %}selected{% endif %}>
+																Sick Leave
+															</option>
+
+															<option value="Paid Leave"
+																  {% if leave.leave_type == "Paid Leave" %}selected{% endif %}>
+																Paid Leave
+															</option>
+
+															<option value="Unpaid Leave"
+																  {% if leave.leave_type == "Unpaid Leave" %}selected{% endif %}>
+																Unpaid Leave
+															</option>
+
+															<option value="Half Day Leave"
+																  {% if leave.leave_type == "Half Day Leave" %}selected{% endif %}>
+																Half Day Leave
+															</option>
+														</select>
+
+														<div class="invalid-feedback">
+															Please Select Your Leave Type.
+														</div>
+													</div>
+												</div>
+											</div>
+											 <div class="col-xl-6">
+                                                <div class="mb-3 row">
+                                                    <label class="col-lg-4 col-form-label" for="validationCustom01">Start Date
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="col-lg-6">
+														<input value="{{ leave.start_date|date:'Y-m-d' }}" type="date" class="form-control" id="validationCustom01" placeholder="Enter Start Date.." required name="S_Date">
+														<div class="invalid-feedback">
+															Please Enter Start Leave Date.
+														</div>  
+                                                    </div>
+                                                </div>
+											</div> 
+											
+                                            <div class="col-xl-6">
+                                                <div class="mb-3 row">
+                                                    <label class="col-lg-4 col-form-label" for="validationCustom01">End Date
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="col-lg-6">
+														<input value="{{ leave.end_date|date:'Y-m-d' }}" type="date" class="form-control" id="validationCustom01" placeholder="Enter End Date.." required name="E_date">
+														<div class="invalid-feedback">
+															Please Enter End Leave Date.
+														</div>  
+                                                    </div>
+                                                </div>
+											</div> 
+
+                                            
+                                            <div class="col-xl-6">
+                                                <div class="mb-3 row">
+                                                    <label class="col-lg-4 col-form-label" for="validationCustom01">Reason
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="col-lg-6">
+														<input value="{{ leave.reason|default_if_none:'' }}" type="text" class="form-control" id="validationCustom01" placeholder="Enter Leave Reason.." required name="Reason">
+														<div class="invalid-feedback">
+															Please enter Leave Reason.
+														</div>  
+                                                    </div>
+                                                </div>
+											</div> 
+                                           
+											<div class="col-xl-6">
+												<div class="mb-3 row">
+													<label class="col-lg-4 col-form-label" for="">
+														Status
+														<span class="text-danger">*</span>
+													</label>
+
+													<div class="col-lg-6">
+														<select class="form-control" id="Status" name="Status" required>
+															<option value="">Select Status</option>
+
+										<option value="Pending" {% if leave.status == "Pending" %}selected{% endif %}>Pending</option>
+										<option value="Approved" {% if leave.status == "Approved" %}selected{% endif %}>Approved</option>
+										<option value="Denied" {% if leave.status == "Denied" %}selected{% endif %}>Denied</option>
+														</select>
+														<div class="invalid-feedback">
+															Please select Status.
+														</div>
+													</div>
+												</div>
+											</div>
+                                    
+                                        </div>
+										<!-- Submit Button -->
+										<div class="col-12 text-center mt-4">
+											<button type="submit" class="btn btn-primary">
+												Update
+											</button>
+										</div>
+
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+        </div>
+        
+        {% endblock %}

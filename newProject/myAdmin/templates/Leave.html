@@ -1,0 +1,155 @@
+        {% extends "layout.html" %}
+
+        {% load static %}
+
+        {% block content %}  
+          
+        
+    <div class="container-fluid">
+                <!-- row -->
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Leave</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-validation">
+                                    <form class="needs-validation" novalidate action="{% url 'Leave' %}"  method="POST" enctype="multipart/form-data">
+										{% csrf_token %}
+
+
+                                        <div class="row">
+                                            <div class="col-xl-6">
+                                                <div class="mb-3 row">
+                                                    <label class="col-lg-4 col-form-label" for="validationCustom01">Name
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="col-lg-6">
+														<select class="form-control" id="Name" name="Name" required>
+															<option value="">Select Employee</option>
+
+															{% for employee in employees %}
+																<option value="{{ employee.id }}" >
+																	{{ employee }}
+																</option>
+															{% endfor %}
+														</select>
+<div class="invalid-feedback">Please enter  Name.</div>  
+                                                    </div>
+                                                </div>
+											</div>
+                                            <div class="col-xl-6">
+												<div class="mb-3 row">
+													<label class="col-lg-4 col-form-label" for="">
+														Leave Type
+														<span class="text-danger">*</span>
+													</label>
+
+													<div class="col-lg-6">
+														<select class="form-control" id="LeaveType" name="L_Type" required>
+															<option value="">Select Leave Type</option>
+															<option value="Casual LeaveType" >Casual Leave</option>
+															<option value="Sick Leave" >Sick Leave</option>
+															<option value="Paid Leave" >Paid Leave</option>
+															<option value="Unpaid Leave" >Unpaid Leave</option>
+															<option value="Half Day Leave" >Half Day Leave</option>
+															
+														</select>
+<div class="invalid-feedback">Please Select Your Leave Type.</div>
+													</div>
+												</div>
+											</div>
+											 <div class="col-xl-6">
+                                                <div class="mb-3 row">
+                                                    <label class="col-lg-4 col-form-label" for="validationCustom01">Start Date
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="col-lg-6">
+														<input type="date" class="form-control" id="validationCustom01"  placeholder="Enter Start Date.." name="S_Date" required>
+<div class="invalid-feedback">Please Enter Start Leave Date.</div>  
+                                                    </div>
+                                                </div>
+											</div> 
+											
+                                            <div class="col-xl-6">
+                                                <div class="mb-3 row">
+                                                    <label class="col-lg-4 col-form-label" for="validationCustom01">End Date
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="col-lg-6">
+														<input type="date" class="form-control" id="validationCustom01"  placeholder="Enter End Date.." name="E_date" required>
+<div class="invalid-feedback">Please Enter End Leave Date.</div>  
+                                                    </div>
+                                                </div>
+											</div> 
+
+                                            
+                                            <div class="col-xl-6">
+                                                <div class="mb-3 row">
+                                                    <label class="col-lg-4 col-form-label" for="validationCustom01">Reason
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="col-lg-6">
+														<input type="text" class="form-control" id="validationCustom01"  placeholder="Enter Leave Reason.." name="Reason" required>
+<div class="invalid-feedback">Please enter Leave Reason.</div>  
+                                                    </div>
+                                                </div>
+											</div> 
+                                           
+											<div class="col-xl-6">
+												<div class="mb-3 row">
+													<label class="col-lg-4 col-form-label" for="">
+														Status
+														<span class="text-danger">*</span>
+													</label>
+
+													<div class="col-lg-6">
+														<select class="form-control" id="Status" name="Status" required>
+															<option value="">Status</option>
+											<option value="Pending" selected>Pending</option>
+											<option value="Approved">Approved</option>
+											<option value="Denied">Denied</option>
+														</select>
+<div class="invalid-feedback">Please select Status.</div>
+													</div>
+												</div>
+											</div>
+                                    
+                                        </div>
+																					<!-- Terms & Conditions -->
+										<div class="col-12">
+											<div class="d-flex justify-content-center mt-3">
+												<div>
+													<div class="form-check">
+														<input class="form-check-input"
+															type="checkbox"
+															id="terms"
+														 required>
+<div class="invalid-feedback text-center">Please accept Terms & Conditions.</div>
+
+														<label class="form-check-label" for="terms">
+															I agree to the Terms & Conditions
+														</label>
+													</div>
+												</div>
+											</div>
+										</div>
+
+										<!-- Submit Button -->
+										<div class="col-12 text-center mt-4">
+											<button type="submit" class="btn btn-primary">
+												Submit
+											</button>
+										</div>
+
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+        </div>
+        
+        {% endblock %}

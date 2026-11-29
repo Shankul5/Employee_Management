@@ -1,0 +1,151 @@
+        {% extends "layout.html" %}
+
+        {% load static %}
+
+        {% block content %}  
+          
+        
+    <div class="container-fluid">
+				<div class="row page-titles">
+					<ol class="breadcrumb">
+						<li class="breadcrumb-item"><a href="javascript:void(0)">Form</a></li>
+						<li class="breadcrumb-item active"><a href="javascript:void(0)">Validation</a></li>
+					</ol>
+                </div>
+                <!-- row -->
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Attendance Edit</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-validation">
+                                    <form action="{% url 'editattendance' attendance.id %}" class="needs-validation" novalidate method="POST" enctype="multipart/form-data">
+										{% csrf_token %}
+
+
+                                        <div class="row">
+                                            <div class="col-xl-6">
+                                                <div class="mb-3 row">
+                                                    <label class="col-lg-4 col-form-label" for="validationCustom01">Name
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="col-lg-6">
+														<select class="form-control" id="E_name" name="E_name" required>
+															<option value="">Select Employee</option>
+															{% for employee in employees %}
+																<option value="{{ employee.id }}"
+																	  {% if attendance.employee_id == employee.id %}selected{% endif %}>
+																	{{ employee }}
+																</option>
+															{% endfor %}
+														</select>
+														<div class="invalid-feedback">
+															Please enter  Name.
+														</div>  
+                                                    </div>
+                                                </div>
+											</div>
+											 <div class="col-xl-6">
+                                                <div class="mb-3 row">
+                                                    <label class="col-lg-4 col-form-label" for="validationCustom01">Date
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="col-lg-6">
+														<input value="{{ attendance.date|date:'Y-m-d' }}" type="date" class="form-control" id="validationCustom01" placeholder="Enter Date.." required name="date">
+														<div class="invalid-feedback">
+															Please enter Attendance Date.
+														</div>  
+                                                    </div>
+                                                </div>
+											</div> 
+											
+                                            <div class="col-xl-6">
+                                                <div class="mb-3 row">
+                                                    <label class="col-lg-4 col-form-label" for="validationCustom01">Check In
+                                                        
+                                                    </label>
+                                                    <div class="col-lg-6">
+														<input required value="{{ attendance.check_in|time:'H:i' }}" type="time" class="form-control" id="validationCustom01" placeholder="Enter Check In Time.." name="Check_in">
+														<div class="invalid-feedback">
+															Please enter Check In Time.
+														</div>  
+                                                    </div>
+                                                </div>
+											</div> 
+                                            
+                                            <div class="col-xl-6">
+                                                <div class="mb-3 row">
+                                                    <label class="col-lg-4 col-form-label" for="validationCustom01">Check Out
+                                                        
+                                                    </label>
+                                                    <div class="col-lg-6">
+														<input required value="{{ attendance.check_out|time:'H:i' }}" type="time" class="form-control" id="validationCustom01" placeholder="Enter Check Out Time.." name="Check_out">
+														<div class="invalid-feedback">
+															Please enter Check Out Time.
+														</div>  
+                                                    </div>
+                                                </div>
+											</div> 
+                                           
+											<div class="col-xl-6">
+												<div class="mb-3 row">
+													<label class="col-lg-4 col-form-label" for="">
+														Status
+														<span class="text-danger">*</span>
+													</label>
+
+													<div class="col-lg-6">
+														<select class="form-control" id="Status" name="Status" required>
+															<option value="">Status</option>
+															<option value="True"   {% if attendance.status %}selected{% endif %}>Present</option>
+															<option value="False"   {% if not attendance.status %}selected{% endif %}>Absent</option>
+														</select>
+														<div class="invalid-feedback">
+															Please select Status.
+														</div>
+													</div>
+												</div>
+											</div>
+                                    
+                                        </div>
+																					<!-- Terms & Conditions -->
+										<div class="col-12">
+											<div class="d-flex justify-content-center mt-3">
+												<div>
+													<div class="form-check">
+														<input class="form-check-input"
+															type="checkbox"
+															id="terms"
+															required>
+
+														<label class="form-check-label" for="terms">
+															I agree to the Terms & Conditions
+														</label>
+													</div>
+
+													<div class="invalid-feedback text-center">
+														Please accept Terms & Conditions.
+													</div>
+												</div>
+											</div>
+										</div>
+
+										<!-- Submit Button -->
+										<div class="col-12 text-center mt-4">
+											<button type="submit" class="btn btn-primary">
+												Update
+											</button>
+										</div>
+
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+        </div>
+        
+        {% endblock %}

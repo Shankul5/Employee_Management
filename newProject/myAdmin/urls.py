@@ -1,0 +1,40 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('dashboard/', views.home, name='home'),
+    path('dasboard/', views.home, name='dashboard_legacy'),
+    path('logout/', views.Logout, name='Logout'),
+    path('Employees/', views.Employees, name='Employees'),
+    path('Employees_List/', views.Employees_List, name='Employees_List'),
+    path('editemployees/<int:id>/', views.editemployees, name='editemployees'),
+    path("deleteemployee/<int:id>/",views.deleteemployee,name="deleteemployee"),
+    path('Department/', views.Department, name='Department'),
+    path('Department_List/', views.Department_List, name='Department_List'),
+    path('editdepartment/<int:id>/', views.editdepartment, name='editdepartment'),
+    path("deletedepartment/<int:id>/",views.deletedepartment,name="deletedepartment"),
+    path('Designation/', views.Designation, name='Designation'),
+    path('Designation_List/', views.Designation_List, name='Designation_List'),
+    path('editdesignation/<int:id>/', views.editdesignation, name='editdesignation'),
+    path('deletedesignation/<int:id>/', views.deletedesignation, name='deletedesignation'),
+    path('Documents/', views.Documents, name='Documents'),
+    path('Documents_List/', views.Documents_List, name='Documents_List'),
+    path('editdocuments/<int:id>/', views.editdocuments, name='editdocuments'),
+    path("deletedocuments/<int:id>/",views.deletedocuments,name="deletedocuments"),
+    path('Attendance/', views.Attendance, name='Attendance'),
+    path('Attendance_List/', views.Attendance_List, name='Attendance_List'),
+    path('editattendance/<int:id>/', views.editattendance, name='editattendance'),
+    path("deleteattendance/<int:id>/",views.deleteattendance,name="deleteattendance"),
+    path('Leave/', views.Leave, name='Leave'),
+    path('Leave_List/', views.Leave_List, name='Leave_List'),
+    path('editleave/<int:id>/', views.editleave, name='editleave'),
+    path("deleteleave/<int:id>/",views.deleteleave,name="deleteleave"),
+    path('Salary/', views.Salary, name='Salary'),
+    path('Salary_List/', views.Salary_List, name='Salary_List'),
+    path('Salary_Slip/<int:id>/', views.Salary_Slip, name='Salary_Slip'),
+    path('editsalary/<int:id>/', views.editsalary, name='editsalary'),
+    path("deletesalary/<int:id>/",views.deletesalary,name="deletesalary"), 
+    path('', views.Login, name='Login'),
+    path('attendance_Sub/' ,views.attendance_Sub, name='attendance_Sub')
+
+]

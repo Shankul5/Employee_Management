@@ -1,0 +1,102 @@
+    {% extends "layout.html" %}
+
+    {% load static %}
+
+    {% block content %}  
+
+  <div class="col-12">
+    <div class="card">
+
+        <div class="card-header">
+            <h4 class="card-title">Documents List</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+
+                <table id="example3" class="display" style="min-width: 100%">
+
+                    <thead>
+                        <tr>
+                            <th style="font-size: 18px;">Id</th>
+                            <th style="font-size: 18px;">Name</th>
+                            <th style="font-size: 18px;">Document Type</th>
+                            <th style="font-size: 18px;">Documents Number</th>
+                            <th style="font-size: 18px;">Documents File</th>
+                            <th style="font-size: 18px;">Status</th>
+                            <th style="font-size: 18px;">Action</th>
+                        </tr>
+                    </thead>
+                        
+                    <tbody>
+                        {% for item in data %}
+                        <tr>
+                            <td>{{ item.id }}</td>
+                            <td>{{ item.employee }}</td>
+                            <td>{{ item.document_type }}</td>
+                            <td>{{ item.document_number}}</td>
+                            <td>
+                                {% if item.document_file %}
+                                    <a href="{{ item.document_file.url }}" target="_blank">
+                                        View Document
+                                    </a>
+                                {% else %}
+                                    No Document
+                                {% endif %}
+                            </td>
+                            
+                            {% if item.status %}
+                            <td>Active</td>
+                            {% else %}
+                            <td>Inactive</td>
+                            {% endif %}
+
+                            
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 6px;">
+
+                                    <!-- Edit Button -->
+                                    <a
+                                        href="{% url 'editdocuments' item.id %}"
+                                        class="btn btn-primary btn-sm"
+                                        title="Edit"
+                                        aria-label="Edit Documents"
+                                    >
+                                        <i class="fas fa-pencil-alt"></i>
+                                    </a>
+
+                                    <!-- Delete Button -->
+                                    <form
+                                        action="{% url 'deletedocuments' item.id %}"
+                                        method="POST"
+                                        style="margin: 0;"
+                                        onsubmit="return confirm('Are you sure for delete of this documents?');" 
+                                    >
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-danger btn-sm"
+                                            title="Delete"
+                                            aria-label="Delete Documents"
+                                        >
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </td>
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+    {% endblock %}

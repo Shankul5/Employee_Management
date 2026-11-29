@@ -1,0 +1,116 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+  .salary-slip-page { max-width: 1080px; margin: 0 auto; }
+  .salary-slip { overflow: hidden; border: 0; border-radius: 16px; box-shadow: 0 12px 36px rgba(30, 55, 90, .10); }
+  .salary-slip__banner { padding: 30px 34px; color: #fff; background: #153e75; }
+  .salary-slip__brand { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 17px 30px; border-bottom: 1px solid #e8edf4; background: #fff; }
+  .salary-slip__brand img { display: block; width: 190px; max-width: 55%; height: auto; }
+  .salary-slip__brand-note { color: #78869a; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-align: right; text-transform: uppercase; }
+  .salary-slip__eyebrow { margin: 0 0 6px; color: rgba(255,255,255,.76); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  .salary-slip__banner h2 { margin: 0; color: #fff; font-size: 26px; font-weight: 700; }
+  .salary-slip__period { margin-top: 7px; color: rgba(255,255,255,.86); }
+  .salary-slip__period strong { color: #fff; }
+  .salary-slip__status { display: inline-block; margin-top: 14px; padding: 6px 12px; border: 1px solid rgba(255,255,255,.35); border-radius: 30px; color: #fff; font-size: 12px; font-weight: 700; }
+  .salary-slip__body { padding: 30px 34px; }
+  .salary-slip__section-title { margin: 0 0 16px; color: #26364b; font-size: 15px; font-weight: 700; }
+  .salary-slip__employee { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 24px; padding: 20px; border: 1px solid #e8edf4; border-radius: 12px; background: #f8fafd; }
+  .salary-slip__label { display: block; margin-bottom: 5px; color: #78869a; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+  .salary-slip__value { color: #26364b; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+  .salary-slip__tables { margin-top: 28px; }
+  .salary-slip__table { margin-bottom: 0; }
+  .salary-slip__table thead th { padding: 11px 14px; border-bottom: 1px solid #e8edf4; color: #78869a; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; }
+  .salary-slip__table tbody td { padding: 14px; color: #34445a; vertical-align: middle; }
+  .salary-slip__table tfoot th, .salary-slip__table tfoot td { padding: 14px; border-top: 1px solid #e8edf4; font-weight: 700; }
+  .salary-slip__amount { text-align: right; white-space: nowrap; }
+  .salary-slip__net { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 26px; padding: 20px 22px; border-radius: 12px; background: #edf5ff; }
+  .salary-slip__net-label { color: #40536d; font-size: 13px; font-weight: 700; }
+  .salary-slip__net-value { color: #1558b0; font-size: 25px; font-weight: 800; white-space: nowrap; }
+  .salary-slip__note { margin: 18px 0 0; color: #8290a3; font-size: 12px; }
+  .salary-slip__actions { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 18px; }
+  @media (max-width: 767px) {
+    .salary-slip__brand { padding: 14px 18px; }
+    .salary-slip__brand img { width: 160px; }
+    .salary-slip__banner, .salary-slip__body { padding: 22px 18px; }
+    .salary-slip__employee { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) { .salary-slip__employee { grid-template-columns: 1fr; } }
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    body * { visibility: hidden !important; }
+    #salary-slip, #salary-slip * { visibility: visible !important; }
+    #salary-slip { position: absolute; inset: 0; width: 100%; max-width: none; margin: 0; }
+    .salary-slip-page { max-width: none; }
+    .salary-slip { border: 1px solid #dce3ed !important; border-radius: 0; box-shadow: none !important; }
+    .salary-slip__banner { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .salary-slip__net, .salary-slip__employee { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .salary-slip__actions { display: none !important; }
+  }
+</style>
+
+<div class="container-fluid salary-slip-page">
+  <div class="salary-slip__actions">
+    <a href="{% url 'Salary_List' %}" class="btn btn-light">&larr; Back to Salary Details</a>
+    <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <article class="card salary-slip" id="salary-slip">
+    <div class="salary-slip__brand">
+      <img src="{% static 'images/worknest-logo.svg' %}?v=2" alt="WorkNest">
+      <span class="salary-slip__brand-note">Employee payroll</span>
+    </div>
+    <header class="salary-slip__banner">
+      <p class="salary-slip__eyebrow">Payroll statement</p>
+      <h2>Salary Slip</h2>
+      <div class="salary-slip__period">Pay period: <strong>{{ salary.month }}</strong></div>
+      <span class="salary-slip__status">{{ salary.payment_status }}</span>
+    </header>
+
+    <div class="salary-slip__body">
+      <section aria-labelledby="employee-details-title">
+        <h3 class="salary-slip__section-title" id="employee-details-title">Employee details</h3>
+        <div class="salary-slip__employee">
+          <div><span class="salary-slip__label">Employee name</span><span class="salary-slip__value">{{ salary.employee }}</span></div>
+          <div><span class="salary-slip__label">Employee ID</span><span class="salary-slip__value">EMP-{{ salary.employee.id }}</span></div>
+          <div><span class="salary-slip__label">Department</span><span class="salary-slip__value">{{ salary.employee.department }}</span></div>
+          <div><span class="salary-slip__label">Designation</span><span class="salary-slip__value">{{ salary.employee.designation }}</span></div>
+          <div><span class="salary-slip__label">Joining date</span><span class="salary-slip__value">{{ salary.employee.joining_date|date:"d M Y" }}</span></div>
+          <div><span class="salary-slip__label">Payment date</span><span class="salary-slip__value">{{ salary.payment_date|date:"d M Y"|default:"Not paid yet" }}</span></div>
+        </div>
+      </section>
+
+      <div class="row salary-slip__tables">
+        <section class="col-md-7 mb-4 mb-md-0" aria-labelledby="earnings-title">
+          <h3 class="salary-slip__section-title" id="earnings-title">Earnings</h3>
+          <table class="table salary-slip__table">
+            <thead><tr><th>Description</th><th class="salary-slip__amount">Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Basic salary</td><td class="salary-slip__amount">₹{{ salary.basic_salary|floatformat:2 }}</td></tr>
+              <tr><td>Allowance</td><td class="salary-slip__amount">₹{{ salary.allowance|floatformat:2 }}</td></tr>
+            </tbody>
+            <tfoot><tr><th>Gross earnings</th><td class="salary-slip__amount">₹{{ gross_salary|floatformat:2 }}</td></tr></tfoot>
+          </table>
+        </section>
+
+        <section class="col-md-5" aria-labelledby="deductions-title">
+          <h3 class="salary-slip__section-title" id="deductions-title">Deductions</h3>
+          <table class="table salary-slip__table">
+            <thead><tr><th>Description</th><th class="salary-slip__amount">Amount</th></tr></thead>
+            <tbody><tr><td>Total deduction</td><td class="salary-slip__amount">₹{{ salary.deduction|floatformat:2 }}</td></tr></tbody>
+            <tfoot><tr><th>Total deductions</th><td class="salary-slip__amount">₹{{ salary.deduction|floatformat:2 }}</td></tr></tfoot>
+          </table>
+        </section>
+      </div>
+
+      <div class="salary-slip__net">
+        <span class="salary-slip__net-label">Net salary payable</span>
+        <span class="salary-slip__net-value">₹{{ salary.net_salary|floatformat:2 }}</span>
+      </div>
+      <p class="salary-slip__note">This slip shows the salary details recorded for this employee and pay period.</p>
+    </div>
+  </article>
+</div>
+{% endblock %}
+

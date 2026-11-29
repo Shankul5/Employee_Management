@@ -1,0 +1,79 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="mb-1">{% if view == "month" %}Monthly Attendance{% else %}Today's Attendance{% endif %}</h4>
+            <p class="text-muted mb-0">{% if view == "month" %}{{ month_label }}{% else %}{{ today|date:"l, d F Y" }}{% endif %}</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-2 mt-md-0">
+            {% if view == "month" %}
+                <a class="btn btn-outline-primary btn-sm" href="?view=month&amp;month={{ previous_month }}{% if selected_employee %}&amp;employee={{ selected_employee.id }}{% endif %}">Previous month</a>
+                <form method="get" class="d-flex gap-2">
+                    <input type="hidden" name="view" value="month">
+                    <input type="month" name="month" value="{{ month_start|date:'Y-m' }}" class="form-control form-control-sm">
+                    <select name="employee" class="form-control form-control-sm">
+                        <option value="">All employees</option>
+                        {% for employee in employees %}<option value="{{ employee.id }}" {% if selected_employee.id == employee.id %}selected{% endif %}>{{ employee }}</option>{% endfor %}
+                    </select>
+                    <button class="btn btn-primary btn-sm" type="submit">Show</button>
+                </form>
+                <a class="btn btn-outline-primary btn-sm" href="?view=month&amp;month={{ next_month }}{% if selected_employee %}&amp;employee={{ selected_employee.id }}{% endif %}">Next month</a>
+                <a class="btn btn-outline-secondary btn-sm" href="{% url 'Attendance_List' %}">Today's list</a>
+            {% else %}
+                <a class="btn btn-primary btn-sm" href="?view=month&amp;month={{ today|date:'Y-m' }}">Monthly chart</a>
+                <a class="btn btn-success btn-sm" href="{% url 'Attendance' %}">+ Add attendance</a>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if view == "month" %}
+    <div class="row mb-3">
+        <div class="col-md-4 mb-2"><div class="card"><div class="card-body py-3"><span class="text-success">Present</span><h4 class="mb-0">{{ totals.present }}</h4></div></div></div>
+        <div class="col-md-4 mb-2"><div class="card"><div class="card-body py-3"><span class="text-danger">Absent</span><h4 class="mb-0">{{ totals.absent }}</h4></div></div></div>
+        <div class="col-md-4 mb-2"><div class="card"><div class="card-body py-3"><span class="text-warning">Leave</span><h4 class="mb-0">{{ totals.leave }}</h4></div></div></div>
+    </div>
+    <div class="card"><div class="card-body"><div class="table-responsive">
+        <table class="table table-bordered table-sm text-center" style="min-width: 1100px;">
+            <thead><tr><th class="text-start">Employee</th>{% for day in month_days %}<th><small>{{ day|date:"D" }}</small><br>{{ day|date:"d" }}</th>{% endfor %}<th class="text-success">Present</th><th class="text-danger">Absent</th><th class="text-warning">Leave</th></tr></thead>
+            <tbody>
+                {% for row in chart_rows %}
+                <tr><th class="text-start">{{ row.employee }}</th>
+                    {% for cell in row.cells %}
+                    <td style="min-width: 58px;">
+                        {% if cell.status == "present" %}<span class="badge bg-success">P</span><br><small>{{ cell.record.check_in|time:"H:i"|default:"—" }}–{{ cell.record.check_out|time:"H:i"|default:"—" }}</small>
+                        {% elif cell.status == "absent" %}<span class="badge bg-danger">A</span>
+                        {% elif cell.status == "leave" %}<span class="badge bg-warning text-dark">L</span>
+                        {% else %}<span class="text-muted">—</span>{% endif %}
+                    </td>
+                    {% endfor %}
+                    <td class="text-success fw-bold">{{ row.present }}</td><td class="text-danger fw-bold">{{ row.absent }}</td><td class="text-warning fw-bold">{{ row.leave }}</td>
+                </tr>
+                {% empty %}<tr><td colspan="40" class="text-muted">No employees found.</td></tr>{% endfor %}
+            </tbody>
+        </table>
+        <small class="text-muted">P = Present · A = Absent · L = Approved leave · — = No record</small>
+    </div></div></div>
+    {% else %}
+    <div class="card"><div class="card-body"><div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Name</th><th>Date</th><th>Check In</th><th>Check Out</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+                {% for item in data %}
+                <tr>
+                    <td><a href="?view=month&amp;month={{ today|date:'Y-m' }}&amp;employee={{ item.employee.id }}">{{ item.employee }}</a></td>
+                    <td>{{ item.date|date:"D, d M Y" }}</td>
+                    <td>{% if item.status %}{{ item.check_in|time:"H:i"|default:"—" }}{% else %}—{% endif %}</td>
+                    <td>{% if item.status %}{{ item.check_out|time:"H:i"|default:"—" }}{% else %}—{% endif %}</td>
+                    <td>{% if item.status %}<span class="badge bg-success">Present</span>{% else %}<span class="badge bg-danger">Absent</span>{% endif %}</td>
+                    <td><a href="{% url 'editattendance' item.id %}" class="btn btn-primary btn-sm" title="Edit"><i class="fas fa-pencil-alt"></i></a>
+                        <form action="{% url 'deleteattendance' item.id %}" method="post" class="d-inline" onsubmit="return confirm('Delete this attendance record?');">{% csrf_token %}<button type="submit" class="btn btn-danger btn-sm" title="Delete"><i class="fas fa-trash-alt"></i></button></form>
+                    </td>
+                </tr>
+                {% empty %}<tr><td colspan="6" class="text-center text-muted py-4">No attendance recorded for today.</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div></div></div>
+    {% endif %}
+</div>
+{% endblock %}

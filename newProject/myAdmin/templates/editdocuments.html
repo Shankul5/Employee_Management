@@ -1,0 +1,173 @@
+        {% extends "layout.html" %}
+
+        {% load static %}
+
+        {% block content %}  
+          
+        
+    <div class="container-fluid">
+				<div class="row page-titles">
+					<ol class="breadcrumb">
+						<li class="breadcrumb-item"><a href="javascript:void(0)">Form</a></li>
+						<li class="breadcrumb-item active"><a href="javascript:void(0)">Validation</a></li>
+					</ol>
+                </div>
+                <!-- row -->
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Documents Edit</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-validation">
+                                    <form action="{% url 'editdocuments' documents.id %}" class="needs-validation" novalidate method="POST" enctype="multipart/form-data">
+										{% csrf_token %}
+
+
+                                        <div class="row">
+                                            <div class="col-xl-6">
+                                                <div class="mb-3 row">
+                                                    <label class="col-lg-4 col-form-label" for="validationCustom01">Name
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="col-lg-6">
+														<select class="form-control" id="D_name" name="D_name" required>
+															<option value="">Select Employee</option>
+															{% for employee in employees %}
+																<option value="{{ employee.id }}"
+																	  {% if documents.employee_id == employee.id %}selected{% endif %}>
+																	{{ employee }} (ID: {{ employee.id }})
+																</option>
+															{% endfor %}
+														</select>
+														<div class="invalid-feedback">
+															Please enter  Name.
+														</div>  
+                                                    </div>
+                                                </div>
+											</div>
+											
+											<div class="col-xl-6">
+												<div class="mb-3 row">
+													<label class="col-lg-4 col-form-label" for="">
+														Documents Edit
+														<span class="text-danger">*</span>
+													</label>
+
+													<div class="col-lg-6">
+														<select class="form-control" id="Documents" name="D_type" required>
+															<option value="">Select Documents</option>
+															<option value="Adhar Card"   {% if documents.document_type == "Adhar Card" %}selected{% endif %}>Adhar Card</option>
+															<option value="Pan Card"   {% if documents.document_type == "Pan Card" %}selected{% endif %}>Pan Card</option>
+															<option value="PassPort"   {% if documents.document_type == "PassPort" %}selected{% endif %}>PassPort</option>
+															<option value="Driving Licence"   {% if documents.document_type == "Driving Licence" %}selected{% endif %}>Driving Licence</option>
+															<option value="Voter Id"   {% if documents.document_type == "Voter Id" %}selected{% endif %}>Voter Id</option>
+															
+														</select>
+
+														<div class="invalid-feedback">
+															Please Upload Your Valid Documents.
+														</div>
+													</div>
+												</div>
+											</div>
+                                            <div class="col-xl-6">
+                                                <div class="mb-3 row">
+                                                    <label class="col-lg-4 col-form-label" for="validationCustom01">Document Number
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="col-lg-6">
+														<input value="{{ documents.document_number|default_if_none:'' }}" type="text" class="form-control" id="validationCustom01"  placeholder="Enter Document Number.." required name="D_number">
+														<div class="invalid-feedback">
+															Please enter Document Number.
+														</div>  
+                                                    </div>
+                                                </div>
+											</div> 
+                                            <div class="col-xl-6">
+												<div class="mb-3 row">
+
+													<label class="col-lg-4 col-form-label" for="Document File">
+														Document File
+														<span class="text-danger">*</span>
+													</label>
+
+													<div class="col-lg-6">
+
+														<input type="file"
+                                                        class="form-control"
+                                                        id="DocumentFile"
+                                                        name="DocumentFile"
+                                                        accept="image/*">
+{% if documents.document_file %}
+    <p>Current file: <a href="{{ documents.document_file.url }}" target="_blank" rel="noopener">{{ documents.document_file.name }}</a></p>
+{% endif %}
+
+														<div class="invalid-feedback">
+															Please Uplaad Your Valid Document File.
+														</div>
+
+													</div>
+												</div>
+											</div>
+											<div class="col-xl-6">
+												<div class="mb-3 row">
+													<label class="col-lg-4 col-form-label" for="">
+														Status
+														<span class="text-danger">*</span>
+													</label>
+
+													<div class="col-lg-6">
+														<select class="form-control" id="Status" name="Status" required>
+															<option value="">Status</option>
+															<option value="True"   {% if documents.status %}selected{% endif %}>Active</option>
+															<option value="False"   {% if not documents.status %}selected{% endif %}>Inactive</option>
+														</select>
+														<div class="invalid-feedback">
+															Please select Status.
+														</div>
+													</div>
+												</div>
+											</div>
+                                    
+                                        </div>
+																					<!-- Terms & Conditions -->
+										<div class="col-12">
+											<div class="d-flex justify-content-center mt-3">
+												<div>
+													<div class="form-check">
+														<input class="form-check-input"
+															type="checkbox"
+															id="terms"
+															required>
+
+														<label class="form-check-label" for="terms">
+															I agree to the Terms & Conditions
+														</label>
+													</div>
+
+													<div class="invalid-feedback text-center">
+														Please accept Terms & Conditions.
+													</div>
+												</div>
+											</div>
+										</div>
+
+										<!-- Submit Button -->
+										<div class="col-12 text-center mt-4">
+											<button type="submit" class="btn btn-primary">
+												Update
+											</button>
+										</div>
+
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+        </div>
+        
+        {% endblock %}

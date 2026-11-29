@@ -1,0 +1,97 @@
+    {% extends "layout.html" %}
+
+    {% load static %}
+
+    {% block content %}  
+
+  <div class="col-12">
+    <div class="card">
+
+        <div class="card-header">
+            <h4 class="card-title">Leave Details</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+
+                <table id="example3" class="display" style="min-width: 100%">
+
+                    <thead>
+                        <tr>
+                            <th style="font-size: 18px;">id</th>
+                            <th style="font-size: 18px;">Name</th>
+                            <th style="font-size: 18px;">Leave Type</th>
+                            <th style="font-size: 18px;">Start Date</th>
+                            <th style="font-size: 18px;">End Date</th>
+                            <th style="font-size: 18px;">Reason</th>
+                            <th style="font-size: 18px;">Status</th>
+                            <th style="font-size: 18px;">Action</th>
+                        </tr>
+                    </thead>
+                    {% for item in data %}
+                        <tr>
+                            <td>{{ item.id}}</td>
+                            <td>{{ item.employee }}</td>
+                            <td>{{ item.leave_type }}</td>
+                            <td>{{ item.start_date }}</td>
+                            <td>{{ item.end_date }}</td>
+                            <td>{{ item.reason }}</td>
+                            <td>
+                                {% if item.status == "Approved" %}
+                                <span class="badge badge-success">Approved</span>
+                                {% elif item.status == "Denied" %}
+                                <span class="badge badge-danger">Denied</span>
+                                {% else %}
+                                <span class="badge badge-warning">Pending</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 6px;">
+
+                                    <!-- Edit Button -->
+                                    <a
+                                        href="{% url 'editleave' item.id %}"
+                                        class="btn btn-primary btn-sm"
+                                        title="Edit"
+                                        aria-label="Edit Leave"
+                                    >
+                                        <i class="fas fa-pencil-alt"></i>
+                                    </a>
+
+                                    <!-- Delete Button -->
+                                    <form
+                                        action="{% url 'deleteleave' item.id %}"
+                                        method="POST"
+                                        style="margin: 0;"
+                                        onsubmit="return confirm('Are you sure for delete of this leave?');" 
+                                    >
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-danger btn-sm"
+                                            title="Delete"
+                                            aria-label="Delete Leave"
+                                        >
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </td>
+
+                        </tr>
+                    {% endfor %}
+                    <tbody>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+    {% endblock %}
